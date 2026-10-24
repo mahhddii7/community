@@ -1,0 +1,6 @@
+import { ArrowLeft, CalendarDays, Users, Sparkles } from 'lucide-react'
+const statusText = { open: 'در حال مشارکت', upcoming: 'به‌زودی', completed: 'برگزار شده' }
+export default function ActivityList({ activities, compact = false, onViewAll }) {
+  const list = compact ? activities.slice(0,3) : activities
+  return <section className="surface activities-panel"><div className="panel-heading"><div><span className="eyebrow">یادگیری با هم</span><h3>فعالیت‌های انجمن</h3></div>{compact && <button className="text-button" onClick={onViewAll}>همه فعالیت‌ها <ArrowLeft size={15}/></button>}</div><div className="activity-list">{list.map(activity => <article className="activity-row" key={activity.id}><div className="activity-symbol"><Sparkles size={18}/></div><div className="activity-main"><div className="activity-title-line"><h4>{activity.title}</h4><span className={`status-pill status-${activity.status}`}>{statusText[activity.status]}</span></div><p>{activity.description}</p><div className="activity-meta"><span><CalendarDays size={14}/>{activity.date}</span><span><Users size={14}/>{activity.participants.toLocaleString('fa-IR')} مشارکت‌کننده</span></div></div><div className="activity-reward"><b>+{activity.points.toLocaleString('fa-IR')}</b><small>امتیاز</small></div></article>)}</div></section>
+}

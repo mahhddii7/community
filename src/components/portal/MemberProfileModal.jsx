@@ -1,0 +1,6 @@
+import { X, Award, Activity, UsersRound } from 'lucide-react'
+import Avatar from './Avatar'
+export default function MemberProfileModal({ member, onClose }) {
+ if (!member) return null
+ return <div className="modal-backdrop" role="presentation" onClick={onClose}><section className="member-modal" role="dialog" aria-modal="true" aria-label={`پروفایل ${member.name}`} onClick={e=>e.stopPropagation()}><button className="modal-close" onClick={onClose} aria-label="بستن"><X size={18}/></button><div className="profile-cover"><span>DOTIN · FRONTEND COMMUNITY</span></div><div className="profile-body"><Avatar initials={member.initials} size="xl"/><h2>{member.name}</h2><p>{member.role} · {member.team}</p><div className="profile-stats"><div><Award size={18}/><b>{member.points.toLocaleString('fa-IR')}</b><small>امتیاز کل</small></div><div><Activity size={18}/><b>{member.activities.toLocaleString('fa-IR')}</b><small>مشارکت ثبت‌شده</small></div><div><UsersRound size={18}/><b>عضو</b><small>انجمن فرانت‌اند</small></div></div><div className="profile-message">امتیازها بر اساس مشارکت‌های ثبت‌شده در انجمن محاسبه می‌شوند. در صورت مشاهده مغایرت، با نماینده انجمن هماهنگ کن.</div><button className="primary-button full-width" onClick={onClose}>متوجه شدم</button></div></section></div>
+}

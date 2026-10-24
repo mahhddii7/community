@@ -1,0 +1,2 @@
+import {Bell,ChevronDown} from 'lucide-react'
+export default function Header({community}){return <header className="header"><div><span className="eyebrow">مدیریت انجمن</span><h1>{community.name}</h1></div><div className="header-actions"><button className="icon-btn"><Bell size={19}/></button><button className="profile"><span className="avatar">م</span><span>مدیر انجمن</span><ChevronDown size={16}/></button></div></header>}

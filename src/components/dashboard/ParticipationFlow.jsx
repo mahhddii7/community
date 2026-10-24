@@ -1,0 +1,1 @@
+export default function ParticipationFlow(){return <div className="flow"><div><strong>۱</strong><b>مشارکت</b><span>در فعالیت‌ها</span></div><i>←</i><div><strong>۲</strong><b>امتیاز</b><span>ثبت مشارکت</span></div><i>←</i><div><strong>۳</strong><b>دیده‌شدن</b><span>شناخته‌شدن اعضا</span></div><i>←</i><div><strong>۴</strong><b>تداوم</b><span>جامعه فعال</span></div></div>}

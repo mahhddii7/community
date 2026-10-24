@@ -1,0 +1,1 @@
+export default function LeaderboardRow({member,index}){return <div className="leader-row"><strong className="rank">{index+1}</strong><div className="avatar">{member.initials}</div><div className="leader-name"><b>{member.name}</b><span>{member.activities} فعالیت</span></div><strong>{member.points.toLocaleString('fa-IR')}</strong></div>}
