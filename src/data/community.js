@@ -5,6 +5,6 @@ export const community = {
   description:
     "محلی برای اشتراک تجربه، حل مسئله و رشد تخصصی توسعه‌دهندگان فرانت‌اند",
   cycle: "آذر ۱۴۰۵",
-  lastUpdated: "۱۴۰۵/۰۹/۱۸",
+  lastUpdated: "۱۴۰۵/۰۹/۲۴",
   contact: "نماینده انجمن فرانت‌اند",
 };
