@@ -1,8 +1,8 @@
-import { Award, ArrowLeft, Trophy } from "lucide-react";
+import { Award, ArrowLeft, ArrowUpLeft, Trophy } from "lucide-react";
 
 const rankLabels = ["رتبهٔ اول", "رتبهٔ دوم", "رتبهٔ سوم"];
 
-export default function TopThreeCards({ members, onSelect, onViewAll }) {
+export default function TopThreeCards({ members, onSelect, onViewAll, onViewMonthly }) {
   const leaders = [...members].sort((a, b) => b.points - a.points).slice(0, 3);
 
   return (
@@ -13,9 +13,14 @@ export default function TopThreeCards({ members, onSelect, onViewAll }) {
           <h2 id="top-three-title">سه نفر اول جدول</h2>
           <p>امتیازهای ثبت‌شده تا امروز</p>
         </div>
-        <button className="text-button" type="button" onClick={onViewAll}>
-          جدول کامل <ArrowLeft size={15} />
-        </button>
+        <div className="top-three-actions">
+          <button className="text-button" type="button" onClick={onViewMonthly}>
+            لیدربورد ماه جاری <ArrowUpLeft size={14} />
+          </button>
+          <button className="text-button" type="button" onClick={onViewAll}>
+            جدول کلی <ArrowLeft size={15} />
+          </button>
+        </div>
       </div>
 
       <div className="top-three-grid">
