@@ -18,11 +18,12 @@ import { community } from "../data/community";
 import { members } from "../data/members";
 import { activities } from "../data/activities";
 import MemberSearch from "../components/portal/MemberSearch";
-import LeaderboardPreview from "../components/portal/LeaderboardPreview";
 import ActivityList from "../components/portal/ActivityList";
 import PointsRules from "../components/portal/PointsRules";
 import MemberProfileModal from "../components/portal/MemberProfileModal";
 import SectionHeading from "../components/portal/SectionHeading";
+import TopThreeCards from "../components/portal/TopThreeCards";
+import PreviousMonthReport from "../components/portal/PreviousMonthReport";
 
 export default function PortalPage() {
   const [selectedMember, setSelectedMember] = useState(null);
@@ -41,6 +42,7 @@ export default function PortalPage() {
     { id: "leaderboard", label: "جدول امتیازها" },
     { id: "activities", label: "فعالیت‌ها" },
     { id: "rules", label: "قوانین امتیازدهی" },
+    { id: "report", label: "گزارش ماه قبل" },
   ];
   const navigate = (id) => {
     setView(id);
@@ -222,6 +224,13 @@ export default function PortalPage() {
                 نماینده انجمن به‌روزرسانی می‌شوند.
               </div>
             </section>
+            <section className="portal-section top-three-section">
+              <TopThreeCards
+                members={members}
+                onSelect={setSelectedMember}
+                onViewAll={() => navigate("leaderboard")}
+              />
+            </section>
             <section
               className="portal-section search-section"
               id="member-search"
@@ -234,9 +243,11 @@ export default function PortalPage() {
             </section>
             <section className="portal-section">
               <div className="content-grid">
-                <LeaderboardPreview
-                  members={members}
-                  onViewAll={() => navigate("leaderboard")}
+                <PreviousMonthReport
+                  activities={activities}
+                  community={community}
+                  compact
+                  onViewAll={() => navigate("report")}
                 />
                 <div className="side-column">
                   <div className="join-card">
@@ -378,6 +389,9 @@ export default function PortalPage() {
             به‌تنهایی معیار ارزیابی عملکرد شغلی محسوب نمی‌شوند.
           </div>
         </main>
+      )}
+      {view === "report" && (
+        <PreviousMonthReport activities={activities} community={community} />
       )}
       <footer className="site-footer">
         <div className="footer-brand">
