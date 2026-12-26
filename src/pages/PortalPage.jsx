@@ -24,6 +24,7 @@ import MemberProfileModal from "../components/portal/MemberProfileModal";
 import SectionHeading from "../components/portal/SectionHeading";
 import TopThreeCards from "../components/portal/TopThreeCards";
 import PreviousMonthReport from "../components/portal/PreviousMonthReport";
+import MonthlyLeaderboard from "../components/portal/MonthlyLeaderboard";
 
 export default function PortalPage() {
   const [selectedMember, setSelectedMember] = useState(null);
@@ -43,6 +44,7 @@ export default function PortalPage() {
     { id: "activities", label: "فعالیت‌ها" },
     { id: "rules", label: "قوانین امتیازدهی" },
     { id: "report", label: "گزارش ماه قبل" },
+    { id: "monthlyLeaderboard", label: "لیدربورد ماه جاری" },
   ];
   const navigate = (id) => {
     setView(id);
@@ -229,6 +231,7 @@ export default function PortalPage() {
                 members={members}
                 onSelect={setSelectedMember}
                 onViewAll={() => navigate("leaderboard")}
+                onViewMonthly={() => navigate("monthlyLeaderboard")}
               />
             </section>
             <section
@@ -392,6 +395,9 @@ export default function PortalPage() {
       )}
       {view === "report" && (
         <PreviousMonthReport activities={activities} community={community} />
+      )}
+      {view === "monthlyLeaderboard" && (
+        <MonthlyLeaderboard onSelectMember={setSelectedMember} />
       )}
       <footer className="site-footer">
         <div className="footer-brand">
