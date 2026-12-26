@@ -4,7 +4,7 @@ export const community = {
   subtitle: "Dotin Engineering Community",
   description:
     "محلی برای اشتراک تجربه، حل مسئله و رشد تخصصی توسعه‌دهندگان فرانت‌اند",
-  cycle: "آذر ۱۴۰۵",
-  lastUpdated: "۱۴۰۵/۰۹/۲۴",
+  cycle: "دی ۱۴۰۵",
+  lastUpdated: "۱۴۰۵/۱۰/۰۵",
   contact: "نماینده انجمن فرانت‌اند",
 };
